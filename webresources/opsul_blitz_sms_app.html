@@ -909,7 +909,7 @@
     <div class="auth-gate-card">
       <h2>🔒 Acesso Corporativo Vibra Energia</h2>
       <p id="authGateMessage">Verificando sua sessão autenticada no ambiente corporativo Vibra Energia (Microsoft Entra ID SSO)...</p>
-      <button type="button" class="btn-digital" id="btnAuthRedirect" style="display:none; width:100%; justify-content:center;" onclick="window.location.href='https://org3359db9c.crm.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html'">
+      <button type="button" class="btn-digital" id="btnAuthRedirect" style="display:none; width:100%; justify-content:center;" onclick="window.location.href='https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html'">
         Entrar com Conta Corporativa Vibra
       </button>
     </div>
@@ -2480,7 +2480,7 @@
     };
 
     // === AUTENTICAÇÃO CORPORATIVA OBRIGATÓRIA (VIBRA ENTRA ID / DATAVERSE SSO) ===
-    const OFFICIAL_SSO_URL = "https://org3359db9c.crm.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html";
+    const OFFICIAL_SSO_URL = "https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html";
     let currentAuthUser = { userId: "", name: "", email: "", aadObjectId: "" };
 
     function formatDisplayName(rawName) {
@@ -2499,7 +2499,7 @@
       const btnRedirect = document.getElementById("btnAuthRedirect");
 
       // Se não estiver no domínio autenticado do Dataverse da Vibra, redireciona para forçar o login SSO Microsoft Entra ID
-      if (window.location.hostname.toLowerCase() !== "org3359db9c.crm.dynamics.com") {
+      if (window.location.hostname.toLowerCase() !== "orgd15f46d4.crm2.dynamics.com") {
         msgEl.textContent = "Redirecionando para o login corporativo Vibra Energia (Microsoft Entra ID SSO)...";
         btnRedirect.style.display = "inline-flex";
         window.location.replace(OFFICIAL_SSO_URL);
