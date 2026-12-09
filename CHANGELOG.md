@@ -1,5 +1,13 @@
 # Changelog — `vibra-oper-opsul-blitz-sms`
 
+## [v1.8.0] — 2026-12-09
+### Alterado & Migrado
+- **Migração completa do Portal Web e SSO de `org3359db9c.crm.dynamics.com` (Default) para `orgd15f46d4.crm2.dynamics.com` (`Cristian Ferreira Carlos`):**
+  - Atualização de `OFFICIAL_SSO_URL`, `btnAuthRedirect` e validação de hostname em [`webresources/opsul_blitz_sms_app.html`](./webresources/opsul_blitz_sms_app.html) e publicação dos WebResources (`opsul_blitz_sms_app.html`, `opsul_blitz_sms_app_v5.html`, `opsul_blitz_sms_painel_v6.html`) em `orgd15f46d4.crm2.dynamics.com`.
+  - Sincronização do fluxo [`OPER_OPSUL - Portal Web Blitz de SMS (Com Login)`](./flows/oper_opsul_portal_web_blitz_de_sms/definition.wdl.json) (`38abac2b-332e-58e2-31ea-7e092597d2d7`) redirecionando para `https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html`.
+  - Provisionamento em lote via BAP API + atribuição de papel `Salesperson` para **229 colaboradores ativos `@vibraenergia.com.br`** no `orgd15f46d4` (cobrindo 100% das tabelas Dataverse, 3 listas do Teams, 76 registrantes históricos de Blitz nas 10 bases e 100% dos colaboradores ativos da BAERI).
+  - Documentação completa da migração consolidada em [`docs/MIGRACAO_AMBIENTE_ORGD15F46D4_2026-12-09.md`](./docs/MIGRACAO_AMBIENTE_ORGD15F46D4_2026-12-09.md).
+
 ## [v1.7.0] — 2026-11-16
 ### Alterado & Corrigido
 - **Migração do Portal Web (`opsul_blitz_sms_app.html`) para o ambiente corporativo `Petrobras Distribuidora S/A (default)` (`https://org3359db9c.crm.dynamics.com`):**

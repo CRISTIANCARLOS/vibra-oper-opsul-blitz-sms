@@ -1,11 +1,100 @@
 {
-  "@odata.context": "https://orgd15f46d4.crm2.dynamics.com/api/data/v9.2/$metadata#workflows(workflowid,name,statecode,statuscode,clientdata,modifiedon,createdon)/$entity",
-  "@odata.etag": "W/\"2870303\"",
-  "statuscode": 2,
-  "name": "OPER_OPSUL - Portal Web Blitz de SMS (Com Login)",
-  "clientdata": "{\"properties\":{\"connectionReferences\":{},\"definition\":{\"$schema\":\"https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#\",\"contentVersion\":\"1.0.0.0\",\"parameters\":{\"$connections\":{\"defaultValue\":{},\"type\":\"Object\"},\"$authentication\":{\"defaultValue\":{},\"type\":\"SecureObject\"}},\"triggers\":{\"manual\":{\"type\":\"Request\",\"kind\":\"Http\",\"inputs\":{\"method\":\"GET\",\"triggerAuthenticationType\":\"All\"}}},\"actions\":{\"Response_Portal_HTML\":{\"type\":\"Response\",\"kind\":\"Http\",\"inputs\":{\"statusCode\":200,\"headers\":{\"Content-Type\":\"text/html; charset=utf-8\",\"Cache-Control\":\"no-store, no-cache, must-revalidate\"},\"body\":\"<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8' /><meta http-equiv='refresh' content='0;url=https://org3359db9c.crm.dynamics.com/WebResources/opsul_blitz_sms_app.html' /><title>Redirecionando para Login Corporativo Vibra...</title><script>window.location.replace('https://org3359db9c.crm.dynamics.com/WebResources/opsul_blitz_sms_app.html');</script></head><body style='font-family:sans-serif;background:#004415;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;'><p>Redirecionando para autenticação corporativa Vibra Energia (<a href='https://org3359db9c.crm.dynamics.com/WebResources/opsul_blitz_sms_app.html' style='color:#FEDC00;'>clique aqui</a>)...</p></body></html>\"},\"runAfter\":{}}},\"outputs\":{}}},\"schemaVersion\":\"1.0.0.0\"}",
-  "modifiedon": "2026-11-16T16:26:19Z",
-  "workflowid": "8bfaac34-48d9-f111-84e8-e4fade0322c2",
-  "statecode": 1,
-  "createdon": "2026-11-05T18:39:17Z"
+  "name": "38abac2b-332e-58e2-31ea-7e092597d2d7",
+  "id": "/providers/Microsoft.ProcessSimple/environments/4a9ba077-4920-ea16-ae45-293f56eb85e3/flows/38abac2b-332e-58e2-31ea-7e092597d2d7",
+  "type": "Microsoft.ProcessSimple/environments/flows",
+  "properties": {
+    "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+    "displayName": "OPER_OPSUL - Portal Web Blitz de SMS (Com Login)",
+    "userType": "Owner",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "method": "GET",
+            "triggerAuthenticationType": "All"
+          }
+        }
+      },
+      "actions": {
+        "Response_Portal_HTML": {
+          "runAfter": {},
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-store, no-cache, must-revalidate"
+            },
+            "body": "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8' /><meta http-equiv='refresh' content='0;url=https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html' /><title>Redirecionando para Login Corporativo Vibra...</title><script>window.location.replace('https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html');</script></head><body style='font-family:sans-serif;background:#004415;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;'><p>Redirecionando para autenticação corporativa Vibra Energia (<a href='https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html' style='color:#FEDC00;'>clique aqui</a>)...</p></body></html>"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "state": "Started",
+    "sharingType": "CommonDataService",
+    "connectionReferences": {},
+    "createdTime": "2026-11-05T18:39:20.1524348Z",
+    "lastModifiedTime": "2026-12-09T15:38:36Z",
+    "flowSuspensionReason": "None",
+    "environment": {
+      "name": "4a9ba077-4920-ea16-ae45-293f56eb85e3",
+      "type": "Microsoft.ProcessSimple/environments",
+      "id": "/providers/Microsoft.ProcessSimple/environments/4a9ba077-4920-ea16-ae45-293f56eb85e3"
+    },
+    "definitionSummary": {
+      "triggers": [
+        {
+          "type": "Request",
+          "kind": "Http"
+        }
+      ],
+      "actions": [
+        {
+          "type": "Response",
+          "kind": "Http"
+        }
+      ]
+    },
+    "creator": {
+      "tenantId": "809f94a6-0477-4390-b86e-eab14c5493a7",
+      "objectId": "9ecc7d66-0e96-40c2-9a04-82dfcb9b23a3",
+      "userId": "9ecc7d66-0e96-40c2-9a04-82dfcb9b23a3",
+      "userType": "ActiveDirectory"
+    },
+    "installationStatus": "NotApplicable",
+    "owningUser": {
+      "id": "87b1f0c1-6cd3-f111-84e8-002248e06e78",
+      "azureActiveDirectoryObjectId": "9ecc7d66-0e96-40c2-9a04-82dfcb9b23a3"
+    },
+    "provisioningMethod": "FromDefinition",
+    "flowFailureAlertSubscribed": true,
+    "workflowEntityId": "8bfaac34-48d9-f111-84e8-e4fade0322c2",
+    "workflowUniqueId": "0b7db78e-6c37-45a9-b079-b37f6c2d2f1a",
+    "referencedResources": [],
+    "isManaged": false,
+    "componentState": "Published",
+    "isCustomizable": {
+      "value": true,
+      "canBeChanged": true,
+      "managedPropertyLogicalName": "iscustomizableanddeletable"
+    },
+    "resourceId": "38abac2b-332e-58e2-31ea-7e092597d2d7",
+    "machineDescriptionData": {}
+  }
 }
