@@ -1328,11 +1328,11 @@ def main():
             <!-- DATA DA BLITZ -->
             <div class="field-group col-4">
               <div class="field-label-row">
-                <span class="field-label">Data da Blitz</span>
-                <span class="badge-lock">🔒 AUTOMÁTICA (HOJE)</span>
+                <label class="field-label" for="inpData">Data da Blitz</label>
+                <span class="badge-req">OBRIGATÓRIO</span>
               </div>
-              <input type="date" id="inpData" readonly tabindex="-1" style="pointer-events: none;" required />
-              <span class="field-hint">Preenchida automaticamente com a data de hoje (bloqueada para alteração).</span>
+              <input type="date" id="inpData" required style="cursor: pointer;" />
+              <span class="field-hint">Preenchida com a data de hoje (clique para selecionar outra data, se necessário).</span>
               <span class="error-msg" id="errData">Informe a data da Blitz.</span>
             </div>
 
