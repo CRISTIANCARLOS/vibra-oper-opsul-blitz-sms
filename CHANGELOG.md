@@ -1,5 +1,15 @@
 # Changelog — `vibra-oper-opsul-blitz-sms`
 
+## [v1.9.0] — 2026-12-17
+### Alterado & Consolidado
+- **Consolidação Canônica do Painel Regional e Roteadores SSO no `orgd15f46d4.crm2.dynamics.com`:**
+  - Criação e publicação do WebResource canônico [`webresources/opsul_painel_regional_blitz.html`](./webresources/opsul_painel_regional_blitz.html) (`1811d017-fef9-f111-a2d0-70a8a5a985b4`, displayname `"OPER_OPSUL - Painel Regional Blitz de SMS (Canônico SSO)"`) na solução `OPER_OPSUL`.
+  - Conversão de `opsul_painel_regional_blitz_v6.html` (`3c3db97a-e6f3-f111-a5eb-7ced8da84e70`) em roteador fino para `opsul_painel_regional_blitz.html` preservando `search` e `hash`.
+  - Substituição de [`webresources/opsul_blitz_sms_app.html`](./webresources/opsul_blitz_sms_app.html) (`246bf32a-48d9-f111-84e8-e4fade0322c2`) por roteador fino apontando para `opsul_blitz_sms_app_v5.html` (removendo referências legadas a `org3359db9c` e `v4`).
+  - Criação e ativação do fluxo **`OPER_OPSUL - Painel Regional Blitz de SMS (Link Único)`** (`9ba6853f-fef9-f111-a2d0-70a8a5a985b4` / ProcessSimple `4c48c4f2-2e17-9a7e-3fbf-0c79e8ae3fa1`) na solução `OPER_OPSUL`, redirecionando para `opsul_painel_regional_blitz.html?v=@{ticks(utcNow())}` com headers anti-cache.
+- **Correção de 404 no Alerta Teams da Blitz (`org165415fc.crm.dynamics.com`):**
+  - Atualização do fluxo [`OPER_OPSUL - Alerta de Desvio Blitz de SMS no Teams (BAERI)`](./flows/oper_opsul_alerta_desvio_blitz_teams_baeri/definition.wdl.json) (`d5c4bed7-10da-f111-84e8-000d3a8cdf8c`) substituindo `opsul_blitz_sms_app_v4.html` por `opsul_blitz_sms_app_v5.html`, com `PublishXml`, reativação (`statecode: 1, statuscode: 2`) e sincronização dos snapshots JSON locais.
+
 ## [v1.8.0] — 2026-12-09
 ### Alterado & Migrado
 - **Migração completa do Portal Web e SSO de `org3359db9c.crm.dynamics.com` (Default) para `orgd15f46d4.crm2.dynamics.com` (`Cristian Ferreira Carlos`):**

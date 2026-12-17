@@ -55,6 +55,12 @@
             },
             "detalhes_desvios": {
               "type": "string"
+            },
+            "blitz_id": {
+              "type": "string"
+            },
+            "links_fotos": {
+              "type": "string"
             }
           }
         }
@@ -63,15 +69,22 @@
   },
   "actions": {
     "Sanitizar_Campos_Livres": {
+      "runAfter": {},
       "type": "Compose",
       "inputs": {
         "Transportadora": "@replace(replace(replace(replace(coalesce(triggerBody()?['transportadora'], '-'), '\"', ''), '\\', '/'), '\r', ' '), '\n', ' ')",
         "Responsavel": "@replace(replace(replace(replace(coalesce(triggerBody()?['responsavel_nome'], '-'), '\"', ''), '\\', '/'), '\r', ' '), '\n', ' ')",
-        "DetalhesDesvios": "@replace(replace(replace(replace(coalesce(triggerBody()?['detalhes_desvios'], 'Desvio apontado no checklist.'), '\"', ''), '\\', '/'), '\r', ' '), '\n', ' | ')"
-      },
-      "runAfter": {}
+        "DetalhesDesvios": "@replace(replace(replace(replace(coalesce(triggerBody()?['detalhes_desvios'], triggerBody()?['detalhes'], 'Desvio apontado no checklist.'), '\"', ''), '\\', '/'), decodeUriComponent('%0D'), ' '), decodeUriComponent('%0A'), ' | ')",
+        "LinksFotos": "@if(empty(coalesce(triggerBody()?['links_fotos'], triggerBody()?['fotos_links'])), 'Nenhuma foto anexada nesta inspeção.', replace(replace(replace(replace(coalesce(triggerBody()?['links_fotos'], triggerBody()?['fotos_links']), '\"', ''), '\\', '/'), decodeUriComponent('%0D'), ' '), decodeUriComponent('%0A'), ' '))",
+        "UrlRegistroDataverse": "@if(empty(triggerBody()?['blitz_id']), 'https://orgd15f46d4.crm2.dynamics.com/main.aspx?pagetype=entitylist&etn=opsul_blitzsms', concat('https://orgd15f46d4.crm2.dynamics.com/main.aspx?pagetype=entityrecord&etn=opsul_blitzsms&id=', triggerBody()?['blitz_id']))"
+      }
     },
     "Enviar_Aviso_Grupo_Blitz_SSMA_BAERI": {
+      "runAfter": {
+        "Sanitizar_Campos_Livres": [
+          "Succeeded"
+        ]
+      },
       "type": "OpenApiConnection",
       "inputs": {
         "host": {
@@ -83,16 +96,16 @@
           "poster": "Flow bot",
           "location": "Group chat",
           "body/recipient": "@coalesce(triggerBody()?['group_chat_id'], '19:063ca6b11e714dc8b17d26e11c0ebd40@thread.v2')",
-          "body/messageBody": "{\"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\", \"type\": \"AdaptiveCard\", \"version\": \"1.4\", \"body\": [{\"type\": \"TextBlock\", \"text\": \"🚨 ALERTA DE DESVIO EM BLITZ DE SMS — BASE @{coalesce(triggerBody()?['base'], 'BAERI')}\", \"weight\": \"Bolder\", \"size\": \"Medium\", \"color\": \"Attention\", \"wrap\": true}, {\"type\": \"TextBlock\", \"text\": \"Foi registrada uma Blitz de SMS na unidade **@{coalesce(triggerBody()?['base'], 'BAERI')}** com item(ns) não conforme(s) no checklist crítico.\", \"wrap\": true}, {\"type\": \"FactSet\", \"facts\": [{\"title\": \"Protocolo:\", \"value\": \"@{coalesce(triggerBody()?['protocolo'], '-')}\"}, {\"title\": \"Data da Blitz:\", \"value\": \"@{coalesce(triggerBody()?['data'], '-')}\"}, {\"title\": \"Base Operacional:\", \"value\": \"@{coalesce(triggerBody()?['base'], 'BAERI')}\"}, {\"title\": \"Placa CT / Frete:\", \"value\": \"@{coalesce(triggerBody()?['placa_ct'], '-')} (@{coalesce(triggerBody()?['cif_fob'], '-')})\"}, {\"title\": \"Transportadora:\", \"value\": \"@{outputs('Sanitizar_Campos_Livres')?['Transportadora']}\"}, {\"title\": \"Responsável Blitz:\", \"value\": \"@{outputs('Sanitizar_Campos_Livres')?['Responsavel']}\"}, {\"title\": \"Sessão SSO (Tablet):\", \"value\": \"@{coalesce(triggerBody()?['responsavel_email'], '-')}\"}, {\"title\": \"Itens com Desvio:\", \"value\": \"@{string(coalesce(triggerBody()?['qtd_desvios'], 1))} de 5\"}, {\"title\": \"Fotos Anexadas:\", \"value\": \"@{string(coalesce(triggerBody()?['qtd_fotos'], 0))} foto(s) no Dataverse\"}]}, {\"type\": \"Container\", \"style\": \"attention\", \"items\": [{\"type\": \"TextBlock\", \"text\": \"⚠️ **Detalhamento dos Desvios Apontados no Checklist:**\", \"weight\": \"Bolder\", \"wrap\": true}, {\"type\": \"TextBlock\", \"text\": \"@{outputs('Sanitizar_Campos_Livres')?['DetalhesDesvios']}\", \"wrap\": true}]}]}"
+          "body/messageBody": "{\"$schema\":\"http://adaptivecards.io/schemas/adaptive-card.json\",\"type\":\"AdaptiveCard\",\"version\":\"1.4\",\"body\":[{\"type\":\"TextBlock\",\"text\":\"🚨 ALERTA DE DESVIO EM BLITZ DE SMS — BASE @{coalesce(triggerBody()?['base'], 'BAERI')}\",\"weight\":\"Bolder\",\"size\":\"Medium\",\"color\":\"Attention\",\"wrap\":true},{\"type\":\"TextBlock\",\"text\":\"Foi registrada uma Blitz de SMS na unidade **@{coalesce(triggerBody()?['base'], 'BAERI')}** com item(ns) não conforme(s) no checklist crítico.\",\"wrap\":true},{\"type\":\"FactSet\",\"facts\":[{\"title\":\"Protocolo:\",\"value\":\"@{coalesce(triggerBody()?['protocolo'], '-')}\"},{\"title\":\"Data da Blitz:\",\"value\":\"@{coalesce(triggerBody()?['data'], '-')}\"},{\"title\":\"Base Operacional:\",\"value\":\"@{coalesce(triggerBody()?['base'], 'BAERI')}\"},{\"title\":\"Placa CT / Frete:\",\"value\":\"@{coalesce(triggerBody()?['placa_ct'], '-')} (@{coalesce(triggerBody()?['cif_fob'], '-')})\"},{\"title\":\"Transportadora:\",\"value\":\"@{outputs('Sanitizar_Campos_Livres')?['Transportadora']}\"},{\"title\":\"Responsável Blitz:\",\"value\":\"@{outputs('Sanitizar_Campos_Livres')?['Responsavel']}\"},{\"title\":\"Sessão SSO (Tablet):\",\"value\":\"@{coalesce(triggerBody()?['responsavel_email'], '-')}\"},{\"title\":\"Itens com Desvio:\",\"value\":\"@{string(coalesce(triggerBody()?['qtd_desvios'], 1))} de 5\"},{\"title\":\"Fotos Anexadas:\",\"value\":\"@{string(coalesce(triggerBody()?['qtd_fotos'], 0))} foto(s) no Dataverse\"}]},{\"type\":\"Container\",\"style\":\"attention\",\"items\":[{\"type\":\"TextBlock\",\"text\":\"⚠️ **Detalhamento dos Desvios Apontados no Checklist:**\",\"weight\":\"Bolder\",\"wrap\":true},{\"type\":\"TextBlock\",\"text\":\"@{outputs('Sanitizar_Campos_Livres')?['DetalhesDesvios']}\",\"wrap\":true},{\"type\":\"TextBlock\",\"text\":\"📷 **Evidências Fotográficas:** @{outputs('Sanitizar_Campos_Livres')?['LinksFotos']}\",\"wrap\":true,\"spacing\":\"Small\"}]}],\"actions\":[{\"type\":\"Action.OpenUrl\",\"title\":\"📊 Abrir Painel Regional\",\"url\":\"https://apps.powerapps.com/play/e/4a9ba077-4920-ea16-ae45-293f56eb85e3/app/5c9966d8-a285-4348-a241-ba0e6707b922\"},{\"type\":\"Action.OpenUrl\",\"title\":\"🗂️ Abrir Registro / Fotos (Dataverse)\",\"url\":\"@{outputs('Sanitizar_Campos_Livres')?['UrlRegistroDataverse']}\"},{\"type\":\"Action.OpenUrl\",\"title\":\"📋 Checklist Blitz SMS\",\"url\":\"https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_blitz_sms_app_v5.html\"}]}"
         }
-      },
-      "runAfter": {
-        "Sanitizar_Campos_Livres": [
-          "Succeeded"
-        ]
       }
     },
     "Response_Teams_OK": {
+      "runAfter": {
+        "Enviar_Aviso_Grupo_Blitz_SSMA_BAERI": [
+          "Succeeded"
+        ]
+      },
       "type": "Response",
       "kind": "Http",
       "inputs": {
@@ -102,14 +115,9 @@
         },
         "body": {
           "ok": true,
-          "group_chat": "Blitz SSMA BAERI",
+          "group_chat": "Blitz SSMA @{coalesce(triggerBody()?['base'], 'BAERI')}",
           "group_chat_id": "@{coalesce(triggerBody()?['group_chat_id'], '19:063ca6b11e714dc8b17d26e11c0ebd40@thread.v2')}"
         }
-      },
-      "runAfter": {
-        "Enviar_Aviso_Grupo_Blitz_SSMA_BAERI": [
-          "Succeeded"
-        ]
       }
     }
   },

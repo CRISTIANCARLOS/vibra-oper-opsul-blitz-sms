@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "method": "GET",
+        "triggerAuthenticationType": "All"
+      }
+    }
+  },
+  "actions": {
+    "Redirect_Painel_Regional_Blitz": {
+      "runAfter": {},
+      "type": "Response",
+      "kind": "Http",
+      "inputs": {
+        "statusCode": 200,
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+          "Pragma": "no-cache",
+          "Expires": "0"
+        },
+        "body": "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8' /><meta http-equiv='refresh' content='0;url=https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_painel_regional_blitz.html?v=@{ticks(utcNow())}' /><title>Painel Regional Blitz de SMS · OPER_OPSUL</title><script>(function(){var q=window.location.search?('&'+window.location.search.slice(1)):'';window.location.replace('https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_painel_regional_blitz.html?v=@{ticks(utcNow())}'+q+window.location.hash);})();</script></head><body style='font-family:Arial,sans-serif;background:#004415;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;'><p>Redirecionando para Painel Regional Blitz de SMS... <a href='https://orgd15f46d4.crm2.dynamics.com/WebResources/opsul_painel_regional_blitz.html?v=@{ticks(utcNow())}' style='color:#FEDC00;font-weight:700;'>Clique aqui</a></p></body></html>"
+      }
+    }
+  },
+  "outputs": {}
+}
