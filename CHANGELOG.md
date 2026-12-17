@@ -1,5 +1,17 @@
 # Changelog — `vibra-oper-opsul-blitz-sms`
 
+## [v1.10.0] — 2026-12-17
+### Saneamento de Dados & Blindagem Anti-Duplicidade (`orgd15f46d4`)
+- **Deduplicação comprovada de `opsul_blitzsmses` (backup integral em `_backup_saneamento_blitz_2026-12-17/`):**
+  - Removidas **50 replicações estritamente comprovadas** (`47` idênticas em todos os campos de checklist/obs + `3` reenvios de clique múltiplo do App Web em janela ≤ 10 min), reduzindo `opsul_blitzsmses` de **4.434 → 4.384** (`0` duplicidades idênticas restantes).
+- **Canonização de Responsáveis & Inativação de Desligados (cruzamento Entra ID):**
+  - Unificados **61 grupos de grafias/acentos/erros de digitação da mesma pessoa** (**74** linhas duplicadas removidas em `opsul_responsavels` após religação de **1.210** registros históricos em `opsul_blitzsmses`).
+  - Inativados (`opsul_ativo = false`, preservando 100% do histórico de Blitz) **161** registros correspondentes a ex-colaboradores desligados/desabilitados no Entra ID, apelidos ambíguos e rótulos genéricos (`422 → 348` registros totais: **187 ativos canônicos** com `0` duplicatas de nome/e-mail e `23` ativos da BAERI).
+- **Blindagem em 3 Camadas contra Novas Replicações:**
+  1. **Fluxo [`OPER_OPSUL - API Blitz de SMS (Com Login)`](./flows/oper_opsul_api_blitz_de_sms/definition.wdl.json) (`592191f7-47d9-f111-84e8-e4fade0322c2`):** janela de `Verificar_Duplicidade_Recente` ampliada de `5 min → 30 min`, `Buscar_Responsavel_Dataverse` restrito a `opsul_ativo eq true` e `trim()` em `opsul_responsavel_nome`.
+  2. **Formulário [`webresources/opsul_blitz_sms_app_v5.html`](./webresources/opsul_blitz_sms_app_v5.html) (`3a3db97a-e6f3-f111-a5eb-7ced8da84e70`):** `INITIAL_RESPONSAVEIS` saneado de `411 → 187` colaboradores ativos no Entra ID (`0` desligados, `0` duplicados) + trava anti-reenvio em `localStorage` (`5 min` por `(data, base, placa, responsável)`).
+  3. **Painel Regional [`webresources/opsul_painel_regional_blitz.html`](./webresources/opsul_painel_regional_blitz.html) (`1811d017-fef9-f111-a2d0-70a8a5a985b4`):** snapshots `Wu` (`4.384` linhas) e `ku` (`187` ativos) reconstruídos direto do banco limpo, prioridade do merge invertida para dados ao vivo (`O`) sempre sobrescreverem `Wu`, e filtro `opsul_ativo !== false` na carga de responsáveis.
+
 ## [v1.9.1] — 2026-12-17
 ### Alterado (Publicação In-Place — mesmo link canônico)
 - **Cabeçalho simplificado + Logo Oficial Vibra em [`webresources/opsul_painel_regional_blitz.html`](./webresources/opsul_painel_regional_blitz.html):**
