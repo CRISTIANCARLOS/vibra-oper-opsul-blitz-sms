@@ -1,5 +1,12 @@
 # Changelog — `vibra-oper-opsul-blitz-sms`
 
+## [v1.9.1] — 2026-12-17
+### Alterado (Publicação In-Place — mesmo link canônico)
+- **Cabeçalho simplificado + Logo Oficial Vibra em [`webresources/opsul_painel_regional_blitz.html`](./webresources/opsul_painel_regional_blitz.html):**
+  - Substituído o quadrado `VB` pela logo oficial da Vibra Energia (PNG transparente embutido em alta definição).
+  - Removidos os textos redundantes do cabeçalho (`OPER_OPSUL`, badge `v3`, pílula `Dataverse OPER_OPSUL · Sincronizado ...` e sufixo `· OPSUL - Sul e Sudeste`), mantendo apenas **Logo Vibra + Título (`Painel Regional · Blitz de SMS`) + `SSO: <usuário>`** (com o horário de sincronização preservado no tooltip do botão atualizar).
+  - Publicado in-place (`PATCH` + `PublishXml` HTTP `204`) no WebResource canônico `1811d017-fef9-f111-a2d0-70a8a5a985b4` sem alterar a URL dos usuários.
+
 ## [v1.9.0] — 2026-12-17
 ### Alterado & Consolidado
 - **Consolidação Canônica do Painel Regional e Roteadores SSO no `orgd15f46d4.crm2.dynamics.com`:**
